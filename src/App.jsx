@@ -7,6 +7,12 @@ import Footer from "./components/Footer";
 import "./App.css"
 
 function App() {
+  const items = [
+    { id: 1, tittle: "Producto A", description: "Descripcion del producto A" },
+    { id: 2, tittle: "Producto B", description: "Descripcion del producto B" },
+    { id: 3, tittle: "Producto C", description: "Descripcion del producto C" },
+  ];
+
   return (
     <>
       <NavBar />
@@ -15,6 +21,8 @@ function App() {
         <Route path="/product" element={<Product />} />
         <Route path="/products" element={<Products />} />
       </Routes>
+       <Products items={items} />
+
       <Footer />
     </>
   );

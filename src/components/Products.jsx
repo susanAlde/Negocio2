@@ -1,22 +1,21 @@
-import { useState } from "react";
+import React from "react";
+import { useSelector} from "react-redux";
 import Product from "./Product";
 
-export default function Products({ items = [] }) {
-  const [selected, setSelected] = useState(null);
+export default function Products() {
+  const products = useSelector((state) =>state.products.items);
+
+  if (!products || products.length === 0) {
+    return <p>No hay productos disponibles.</p>;
+  }
 
   return (
-    <div>
-      <h2>Lista de Productos</h2>
-      <ul>
-        {items.map(p => (
-          <li key={p.id} onClick={() => setSelected(p)}>
-            {p.title}
-          </li>
-        ))}
-      </ul>
-
-      <Product product={selected} onClose={() => setSelected(null)} />
-    </div>
+    <div className="product-list">
+      {products.map((p) =>(
+        <Product key={p.id} product={p} />
+      ))}
+      </div>
   );
 }
+
 

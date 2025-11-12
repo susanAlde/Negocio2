@@ -19,8 +19,8 @@
 }
 
 nav {
-  display: flex;
-  gap: 1rem;
+  display: flexbox;
+   gap: 10rem;
   background-color: aqua;
   padding: 10px;
 }
@@ -33,4 +33,21 @@ nav {
 .imagen {
 width: 100px;
 
+}
+
+.product-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(400px,1fr));
+  gap: 1,5rem;
+  padding: 1rem;
+}
+.bienvenida {
+  color: blue;
+  display: flexbox;
+  gap: 1rem;
+  background-color: black;
+  padding: 10px;
+}
+.detalle {
+  background-color: lightblue;
 }

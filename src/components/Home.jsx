@@ -1,28 +1,35 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import axios from "axios";
 import Products from "./Products";
+import { useDispatch } from "react-redux";
+import { setProducts, setLoading, setError } from "../store/productsSlice";
 
 export default function Home() {
-  const [products, setProducts] = useState([]);
-  const [loading, setLoading]  = useState(true);
-  const [error, setError]      = useState(null);
+  const dispatch = useDispatch ();
+ 
 
   useEffect(() => {
-    axios.get("https://fakestoreapi.com/products")
-      .then(res => setProducts(res.data))
-      .catch(() => setError("Error al cargar los productos"))
-      .finally(() => setLoading(false));
-  }, []);
+    dispatch(setLoading(true));
+    axios
+      .get("https://fakestoreapi.com/products")
+      .then((res) => {
+        dispatch(setProducts(res.data));
+      })
+      .catch(() => {
+        dispatch(setError("Error al cargar los productos"))
+      })
+      .finally(() => {
+        dispatch(setLoading(false));
+  });
+ }, [dispatch]);
 
-  if (loading) return <p>Cargando…</p>;
-  if (error)   return <p>{error}</p>;
-
+  
   return (
     <div>
-      <h1>Bienvenidos a la Tienda</h1>
+      
+      <h1 className="bienvenida">Bienvenidos a la Tienda</h1>
       <h3>Aqui encontraras los mejores precios</h3>
-      <Products items = {products} />
+      <Products />
     </div>
   );
 }
-
